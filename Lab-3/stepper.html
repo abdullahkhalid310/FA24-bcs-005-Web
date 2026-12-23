@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantity stepper</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f6;--card:#fff;--ink:#17263a;--line:#718096;--accent:#1d5fd1;--ok:#137a43;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101a28;--card:#192638;--ink:#eaf0f8;--line:#8595ab;--accent:#8ab4ff;--ok:#6fd99b;--bad:#ff9d95}}
+body{margin:0;padding:3rem 1rem;background:var(--bg);color:var(--ink);font:1.05rem/1.5 system-ui,sans-serif}
+main{max-width:24rem;margin:auto;padding:1.5rem;background:var(--card);border-radius:8px}
+h1{font-size:1.4rem;margin:0 0 1rem}
+input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem}
+input{width:100%;box-sizing:border-box}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:1rem;align-items:center}button{width:3rem;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}output{font-size:2rem;min-width:3ch;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Quantity stepper</h1>
+<div class="row">
+  <button type="button" id="minus" aria-label="Decrease quantity">−</button>
+  <output id="qty" aria-live="polite">1</output>
+  <button type="button" id="plus" aria-label="Increase quantity">+</button>
+</div>
+</main>
+<script>
+const output = document.getElementById('qty');
+const minus = document.getElementById('minus');
+const plus = document.getElementById('plus');
+const MIN = 1;
+let quantity = MIN;
+
+function render() {
+  output.textContent = quantity;
+  minus.disabled = quantity === MIN;
+}
+
+minus.addEventListener('click', () => {
+  quantity = Math.max(MIN, quantity - 1);
+  render();
+});
+
+plus.addEventListener('click', () => {
+  quantity += 1;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

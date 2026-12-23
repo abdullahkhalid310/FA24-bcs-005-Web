@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email check</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f6;--card:#fff;--ink:#17263a;--line:#718096;--accent:#1d5fd1;--ok:#137a43;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101a28;--card:#192638;--ink:#eaf0f8;--line:#8595ab;--accent:#8ab4ff;--ok:#6fd99b;--bad:#ff9d95}}
+body{margin:0;padding:3rem 1rem;background:var(--bg);color:var(--ink);font:1.05rem/1.5 system-ui,sans-serif}
+main{max-width:24rem;margin:auto;padding:1.5rem;background:var(--card);border-radius:8px}
+h1{font-size:1.4rem;margin:0 0 1rem}
+input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem}
+input{width:100%;box-sizing:border-box}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#message{min-height:1.5em;font-weight:600}.valid{color:var(--ok)}.invalid{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>Email check</h1>
+<label for="email">Email address</label>
+<input type="text" inputmode="email" id="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="message">
+<p id="message" aria-live="polite"></p>
+</main>
+<script>
+const email = document.getElementById('email');
+const message = document.getElementById('message');
+
+// name (no leading, trailing or double dots) @ domain labels . 2+ letter ending
+const pattern = /^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+
+email.addEventListener('input', () => {
+  const value = email.value;
+
+  if (value === '') {
+    message.textContent = '';
+    message.className = '';
+    email.removeAttribute('aria-invalid');
+    return;
+  }
+
+  const valid = pattern.test(value);
+  message.textContent = valid
+    ? '✓ Valid email address'
+    : '✗ Enter an email like name@example.com';
+  message.className = valid ? 'valid' : 'invalid';
+  email.setAttribute('aria-invalid', !valid);
+});
+</script>
+</body>
+</html>
