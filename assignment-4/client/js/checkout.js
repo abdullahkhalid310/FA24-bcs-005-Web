@@ -4,6 +4,9 @@ const checkoutForm = document.getElementById("checkout-form");
 const checkoutArea = document.getElementById("checkout-area");
 const orderSuccess = document.getElementById("order-success");
 const emptyCartWarning = document.getElementById("empty-cart-warning");
+const loginWarning = document.getElementById("login-warning");
+const orderError = document.getElementById("order-error");
+const userInfo = document.getElementById("user-info");
 
 // ----- Regular expressions -----
 // Name: starts with a letter, then letters/spaces/dots/hyphens/apostrophes, 2-50 characters
@@ -69,9 +72,17 @@ function validateField(input, value, pattern, emptyMessage, invalidMessage) {
 checkoutForm.addEventListener("submit", function (event) {
     event.preventDefault();   // stop the browser from submitting; we check first
 
+    orderError.style.display = "none";
+
     // Cannot order with an empty cart
     if (cart.length === 0) {
         emptyCartWarning.style.display = "block";
+        return;
+    }
+
+    // Must be logged in (the server also checks the token)
+    if (getToken() === null) {
+        loginWarning.style.display = "block";
         return;
     }
 
@@ -102,14 +113,69 @@ checkoutForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // All valid: place the order
-    document.getElementById("success-name").textContent = nameInput.value.trim();
-    clearCart();
-    checkoutArea.style.display = "none";
-    orderSuccess.style.display = "block";
+    // All valid: send the order to the server.
+    // Cart items are sent as productId + size + quantity (the server looks up the price).
+    const orderData = {
+        customer: {
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            phone: cleanPhone,
+            address: addressInput.value.trim()
+        },
+        items: cart.map(function (item) {
+            return { productId: item.id, size: item.size, quantity: item.quantity };
+        })
+    };
+
+    fetch("/api/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + getToken()      // the JWT from login
+        },
+        body: JSON.stringify(orderData)
+    })
+        .then(function (response) {
+            return response.json().then(function (data) {
+                if (response.status === 401) {
+                    logout();                               // token missing/expired
+                    loginWarning.style.display = "block";
+                    userInfo.style.display = "none";
+                    throw new Error("Your session expired. Please log in again.");
+                }
+                if (!response.ok) {
+                    throw new Error(data.message || "Order failed");
+                }
+                return data;
+            });
+        })
+        .then(function (order) {
+            // 201 Created: order saved in MongoDB
+            document.getElementById("success-name").textContent = orderData.customer.name;
+            clearCart();
+            checkoutArea.style.display = "none";
+            orderSuccess.style.display = "block";
+        })
+        .catch(function (error) {
+            orderError.textContent = error.message;
+            orderError.style.display = "block";
+        });
 });
 
 showOrderSummary();
 if (cart.length === 0) {
     emptyCartWarning.style.display = "block";
+}
+
+// ----- Login status -----
+if (getToken() === null) {
+    loginWarning.style.display = "block";
+} else {
+    userInfo.style.display = "block";
+    document.getElementById("user-name").textContent = getUserName();
+    document.getElementById("logout-link").addEventListener("click", function (event) {
+        event.preventDefault();
+        logout();
+        window.location.reload();
+    });
 }

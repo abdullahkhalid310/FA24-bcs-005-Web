@@ -1,108 +1,42 @@
-
+// server.js - starts Express, connects to MongoDB, mounts the routes.
+require("dotenv").config();
+const path = require("path");
 const express = require("express");
+const mongoose = require("mongoose");
+const logger = require("./middleware/logger");
+
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
+    console.error("Missing MONGO_URI or JWT_SECRET. Copy .env.example to .env and fill it in.");
+    process.exit(1);
+}
 
 const app = express();
 
-app.use(express.json());
+app.use(express.json());   // lets us read JSON request bodies (req.body)
+app.use(logger);           // our own middleware: prints every request
 
-// Custom request logging middleware
-app.use((req, res, next) => {
-    console.log(`${req.method} ${req.url}`);
-    next();
+app.use("/api/products", require("./routes/products"));
+app.use("/api/auth", require("./routes/auth"));
+app.use("/api/orders", require("./routes/orders"));
+
+// Unknown /api URL -> 404 JSON
+app.use("/api", function (req, res) {
+    res.status(404).json({ message: "API route not found" });
 });
 
+// Serve the frontend (client folder) so everything runs on http://localhost:3000
+app.use(express.static(path.join(__dirname, "..", "client")));
 
-// Temporary product data
-let products = [
-    { id: 1, name: "Training T-Shirt", price: 35, category: "Hybrid" },
-    { id: 2, name: "Training Shorts", price: 40, category: "Bestsellers" },
-    { id: 3, name: "Gym Hoodie", price: 55, category: "Hybrid" }
-];
+const PORT = process.env.PORT || 3000;
 
-// Home route
-app.get("/", (req, res) => {
-    res.send("Assignment 4 Backend is running!");
-});
-
-// 1. GET all products
-app.get("/api/products", (req, res) => {
-    res.status(200).json(products);
-});
-
-// 2. GET a single product
-app.get("/api/products/:id", (req, res) => {
-    const id = Number(req.params.id);
-
-    const product = products.find(p => p.id === id);
-
-    if (!product) {
-        return res.status(404).json({ message: "Product not found" });
-    }
-
-    res.status(200).json(product);
-});
-
-// 3. POST - Add a new product
-app.post("/api/products", (req, res) => {
-    const { name, price, category } = req.body;
-
-    if (!name || typeof price !== "number" || !category) {
-        return res.status(400).json({ message: "Invalid product data" });
-    }
-
-    const newProduct = {
-        id: products.length > 0
-            ? Math.max(...products.map(p => p.id)) + 1
-            : 1,
-        name,
-        price,
-        category
-    };
-
-    products.push(newProduct);
-
-    res.status(201).json(newProduct);
-});
-
-// 4. PUT - Update a product
-app.put("/api/products/:id", (req, res) => {
-    const id = Number(req.params.id);
-
-    const product = products.find(p => p.id === id);
-
-    if (!product) {
-        return res.status(404).json({ message: "Product not found" });
-    }
-
-    const { name, price, category } = req.body;
-
-    if (!name || typeof price !== "number" || !category) {
-        return res.status(400).json({ message: "Invalid product data" });
-    }
-
-    product.name = name;
-    product.price = price;
-    product.category = category;
-
-    res.status(200).json(product);
-});
-
-// 5. DELETE - Remove a product
-app.delete("/api/products/:id", (req, res) => {
-    const id = Number(req.params.id);
-
-    const productExists = products.some(p => p.id === id);
-
-    if (!productExists) {
-        return res.status(404).json({ message: "Product not found" });
-    }
-
-    products = products.filter(p => p.id !== id);
-
-    res.status(200).json({ message: "Product deleted successfully" });
-});
-
-// Start server
-app.listen(3000, () => {
-    console.log("Server running at http://localhost:3000");
-});
+mongoose.connect(process.env.MONGO_URI)
+    .then(function () {
+        console.log("MongoDB connected");
+        app.listen(PORT, function () {
+            console.log("Server running at http://localhost:" + PORT);
+        });
+    })
+    .catch(function (error) {
+        console.error("MongoDB connection failed:", error.message);
+        process.exit(1);
+    });

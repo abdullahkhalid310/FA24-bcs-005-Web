@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart | Gymshark</title>
+    <title>Product | Gymshark</title>
     <link rel="icon" type="image/png" href="images/logo.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
@@ -38,39 +38,55 @@
             <div class="nav-icons">
                 <a href="index.html#products" aria-label="Search"><i class="bi bi-search"></i></a>
                 <a href="index.html#products" aria-label="Wishlist"><i class="bi bi-heart"></i></a>
-                <a href="index.html#footer" aria-label="Account"><i class="bi bi-person"></i></a>
+                <a href="login.html" aria-label="Account"><i class="bi bi-person"></i></a>
                 <a href="cart.html" aria-label="Shopping bag"><i class="bi bi-bag"></i><span class="cart-count" id="cart-count">0</span></a>
             </div>
         </div>
     </nav>
 
-    <main class="product-detail">
+    <main class="product-detail" id="product-section">
         <div class="product-breadcrumb">
-            <a href="index.html">Home</a> / Cart
+            <a href="index.html">Home</a> / <a href="index.html#products">Men</a> / <span id="breadcrumb-name">Product</span>
         </div>
 
-        <h1 class="page-title">YOUR CART</h1>
-
-        <div class="row g-5">
-            <div class="col-lg-8">
-                <!-- Rows are created by js/cart-page.js -->
-                <div id="cart-items"></div>
-
-                <div class="cart-empty" id="cart-empty">
-                    <p>Your cart is empty.</p>
-                    <a href="index.html#products" class="page-button" style="max-width:260px;margin:0 auto;">CONTINUE SHOPPING</a>
-                </div>
+        <div class="detail-layout">
+            <div class="detail-image">
+                <img id="product-image" src="" alt="Product image">
             </div>
 
-            <div class="col-lg-4" id="cart-summary">
-                <div class="summary-box">
-                    <h2>Order Summary</h2>
-                    <div class="summary-line"><span>Items</span><span id="summary-count">0</span></div>
-                    <div class="summary-line"><span>Subtotal</span><span id="summary-subtotal">US$0.00</span></div>
-                    <div class="summary-line"><span>Shipping</span><span id="summary-shipping">US$0.00</span></div>
-                    <div class="summary-line summary-total"><span>Total</span><span id="summary-total">US$0.00</span></div>
-                    <p style="font-size:12px;color:#777;margin:10px 0 0;">Free standard shipping on orders over US$100.</p>
-                    <a href="checkout.html" class="page-button">CHECKOUT</a>
+            <div class="detail-info">
+                <p class="detail-label">MEN'S TRAINING</p>
+                <h1 id="product-name">Loading...</h1>
+                <p class="detail-rating">★ <span id="product-rating" style="color:#111">-</span> <span> |  Reviews</span></p>
+                <p class="detail-price" id="product-price"></p>
+                <p class="detail-description" id="product-description"></p>
+
+                <div class="detail-option">
+                    <label for="size">Select size</label>
+                    <select id="size" class="form-select">
+                        <option value="">Choose a size</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <p class="form-error" id="size-error"></p>
+                </div>
+
+                <button type="button" class="detail-cart-button" id="add-to-cart-button">ADD TO CART</button>
+                <p class="cart-message" id="cart-message"></p>
+
+                <div class="detail-benefits">
+                    <p><i class="bi bi-truck"></i> Standard shipping available</p>
+                    <p><i class="bi bi-arrow-return-left"></i> Easy returns</p>
+                    <p><i class="bi bi-shield-check"></i> Secure checkout</p>
+                </div>
+
+                <div class="detail-description-block">
+                    <h2>Product Details</h2>
+                    <p id="product-details"></p>
                 </div>
             </div>
         </div>
@@ -112,7 +128,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
     <script src="js/cart.js"></script>
-    <script src="js/cart-page.js"></script>
+    <script src="js/product-page.js"></script>
 </body>
 </html>

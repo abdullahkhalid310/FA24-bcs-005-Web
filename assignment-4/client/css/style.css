@@ -804,3 +804,7 @@ img { max-width: 100%; }
     .cart-row { flex-wrap: wrap; }
     .cart-row-total { flex-direction: row; align-items: center; width: 100%; }
 }
+
+/* ===================== Assignment 4 additions ===================== */
+#login-warning, #order-error, #login-success, #login-error, #register-error { display: none; }
+#user-info { display: none; margin-bottom: 20px; font-size: 14px; }

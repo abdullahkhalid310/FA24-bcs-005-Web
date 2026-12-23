@@ -42,22 +42,18 @@ function setupAddButton(product) {
     });
 }
 
-loadProducts()
-    .then(function (products) {
-        const product = findProductById(products, productId);
-
-        if (product === null) {
-            document.getElementById("product-section").innerHTML =
-                '<p class="load-error">Product not found. <a href="index.html">Back to home</a></p>';
-            return;
-        }
-
+// Ask the API for just this one product
+loadProduct(productId)
+    .then(function (product) {
         showProduct(product);
         setupAddButton(product);
     })
     .catch(function (error) {
         console.error(error);
+        let text = "Sorry, the product could not be loaded. Is the server running?";
+        if (error.message === "Product not found") {
+            text = "Product not found.";
+        }
         document.getElementById("product-section").innerHTML =
-            '<p class="load-error">Sorry, the product could not be loaded. ' +
-            'Open this site with a local server (e.g. VS Code Live Server).</p>';
+            '<p class="load-error">' + text + ' <a href="index.html">Back to home</a></p>';
     });
