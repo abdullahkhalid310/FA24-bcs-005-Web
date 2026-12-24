@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; color: #1c2430; background: #fff; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #d8dde5; }
+    small { display: block; color: #5b6575; }
+    .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status" role="status">Loading products…</p>
+  <ul id="list"></ul>
+
+  <script>
+    async function loadProducts() {
+      const status = document.getElementById("status");
+      const list = document.getElementById("list");
+      try {
+        const response = await fetch("/api/products");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const products = await response.json();
+
+        for (const p of products) {
+          const item = document.createElement("li");
+          const info = document.createElement("div");
+          const detail = document.createElement("small");
+          const price = document.createElement("span");
+
+          info.textContent = p.name;
+          detail.textContent = `${p.category}, ${p.inStock ? "in stock" : "out of stock"}`;
+          price.textContent = `Rs ${p.price.toLocaleString("en-PK")}`;
+          price.className = "price";
+
+          info.append(detail);
+          item.append(info, price);
+          list.append(item);
+        }
+        status.textContent = `${products.length} products`;
+      } catch (error) {
+        status.textContent = `Could not load products (${error.message}). Check that the server is running.`;
+      }
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
