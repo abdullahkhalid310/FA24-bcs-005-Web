@@ -654,3 +654,11 @@ img { max-width: 100%; }
     z-index: 1020;
     background-color: white;
 }
+
+/* Lab final additions */
+.product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.product-grid .product-card { min-width: 0; overflow-wrap: anywhere; }
+.pagination { --bs-pagination-color: #111; --bs-pagination-active-bg: #111; --bs-pagination-active-border-color: #111; }
+.page-panel { max-width: 1100px; margin: 0 auto; padding: 45px 16px; overflow-wrap: anywhere; }
+.page-narrow { max-width: 600px; }
+@media (max-width: 768px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }

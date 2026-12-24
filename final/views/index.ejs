@@ -1,0 +1,132 @@
+<%- include('partials/header') %>
+<main>
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                 <source src="/videos/Gymshark_Sam_Sulek_-_Hero_15s_-_2x3_-h264.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>NEW IN: GYMSHARK X SAM SULEK</h1>
+                <p>Soft drapey fabrics and authentic bodybuilding silhouettes<br>designed for your Winter Arc</p>
+                <div class="hero-buttons">
+                    <a href="/#products" class="hero-button">SHOP HYBRID</a>
+                    <a href="/#products" class="hero-button2">SHOP NEW IN</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="hybrid-section" id="products">
+            <div class="hybrid-heading"><div class="hybrid-title"><h2>SHOP ALL</h2><a href="/#products">View All</a></div></div>
+            <form class="row g-2 mb-3" method="get" action="/#products">
+                <div class="col-md-5"><input class="form-control" name="q" value="<%= q %>" placeholder="Search products" aria-label="Search"></div>
+                <div class="col-6 col-md-3"><select class="form-select" name="category" aria-label="Category"><option value="">All categories</option>
+                    <% categories.forEach(c => { %><option value="<%= c %>" <%= c === category ? 'selected' : '' %>><%= c %></option><% }) %></select></div>
+                <div class="col-6 col-md-2"><select class="form-select" name="sort" aria-label="Sort">
+                    <% [['newest','Newest'],['price_asc','Price: low to high'],['price_desc','Price: high to low']].forEach(([v,t]) => { %><option value="<%= v %>" <%= v === sort ? 'selected' : '' %>><%= t %></option><% }) %></select></div>
+                <div class="col-md-2"><button class="btn btn-dark w-100">Apply</button></div>
+            </form>
+            <% if (!total) { %>
+                <p class="text-center py-5">No products available</p>
+            <% } else { %>
+                <p>Showing <%= products.length %> of <%= count %> products</p>
+                <% if (!count) { %><p class="text-center py-5">No products match your search</p><% } else { %>
+                <div class="product-grid">
+                <% products.forEach(p => { %>
+                    <article class="product-card">
+                        <a href="/products/<%= p.id %>" class="product-link">
+                            <div class="product-image">
+                                <img src="<%= p.image || '/images/logo.png' %>" alt="<%= p.name %>">
+                                <% if (p.stock === 0) { %><span class="product-badge">Out of stock</span><% } else if (p.stock < L) { %><span class="product-badge">Low stock</span><% } %>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name"><span><%= p.name %></span></div>
+                                <p><%= p.category %></p>
+                                <strong>US$<%= p.price.toFixed(2) %></strong>
+                            </div>
+                        </a>
+                    </article>
+                <% }) %>
+                </div>
+                <nav class="mt-4" aria-label="Pages"><ul class="pagination justify-content-center flex-wrap">
+                    <li class="page-item <%= page === 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= link(Math.max(1, page - 1)) %>">Previous</a></li>
+                    <% for (let i = 1; i <= pages; i++) { %><li class="page-item <%= i === page ? 'active' : '' %>"><a class="page-link" href="<%= link(i) %>" <%- i === page ? 'aria-current="page"' : '' %>><%= i %></a></li><% } %>
+                    <li class="page-item <%= page === pages ? 'disabled' : '' %>"><a class="page-link" href="<%= link(Math.min(pages, page + 1)) %>">Next</a></li>
+                </ul></nav>
+                <% } %>
+            <% } %>
+        </section>
+
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                 <source src="/videos/NOVEMBER_BEST_SELLERS_VID_5_13s__MOBILE_BANNER.mp4"type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>THE BEST SELLING ELEMENT T-SHIRTS</h1>
+                <p>With an Ultra-tight,physique-enhancing compression fit,<br>Element make you look jacked.</p>
+                <div class="hero-buttons">
+                    <a href="/#products" class="hero-button">Shop bestsellers</a>
+                    <a href="/#products" class="hero-button2">Compression Fit T-Shirts</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="trending-section">
+            <h2>TRENDING RIGHT NOW</h2>
+        
+            <div class="trending-grid">
+                <div class="trending-card">
+                    <img src="/images/c3img1.avif" alt="Gym training">
+                    <h3>Power</h3>
+                    <p>Timeless, tireless and built to work just as hard as you do.</p>
+                </div>
+            
+                <div class="trending-card">
+                    <img src="/images/c3img2.avif" alt="Tracksuit outfit">
+                    <h3>Tracksuits</h3>
+                    <p>Lifestyle and sportswear fashion collide to create the ultimate rest day uniform.</p>
+                </div>
+            
+                <div class="trending-card">
+                    <img src="/images/c3img3.avif" alt="Running outdoors">
+                    <h3>Running</h3>
+                    <p>Comfy, breathable kit that keeps your focus where you need it.</p>
+                </div>
+            
+                <div class="trending-card">
+                    <img src="/images/c3img4.avif" alt="Seamless training clothes">
+                    <h3>COTTON SEAMLESS</h3>
+                    <p>Meet CottonMove™, our cotton-blend fabric that combines the breathable comfort of cotton with the physique-enhancing,
+                     stretchy look and feel of seamless.</p>
+                </div>
+            </div>
+        </section>
+
+                <section class="trending-section">
+            <h2>HOW DO YOU TRAIN?</h2>
+        
+            <div class="trending-grid">
+                <div class="trending-card">
+                    <img src="/images/c4img1.avif" alt="Gym training">
+                    <h3>LIFTING</h3>
+                </div>
+            
+                <div class="trending-card">
+                    <img src="/images/c4img2.avif" alt="Tracksuit outfit">
+                    <h3>RUNNING</h3>
+            
+                </div>
+            
+                <div class="trending-card">
+                    <img src="/images/c4img3.avif" alt="soccer player">
+                    <h3>HIIT</h3>
+                    
+                </div>
+            
+                <div class="trending-card">
+                    <img src="/images/c4img4.avif" alt="Seamless training clothes">
+                    <h3>REST DAY</h3>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+<%- include('partials/footer') %>
