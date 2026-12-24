@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<main class="page-panel">
+  <h1>Products</h1>
+  <% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <a class="btn btn-dark mb-3" href="/admin/products/new">Add new product</a>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% products.forEach(p => { %>
+      <tr><td><%= p.name %></td><td><%= p.category %></td><td>US$<%= p.price.toFixed(2) %></td><td><%= p.stock %></td>
+        <td class="text-nowrap"><a class="btn btn-sm btn-outline-dark" href="/admin/products/<%= p.id %>/edit">Edit</a>
+          <form class="d-inline" method="post" action="/admin/products/<%= p.id %>/delete"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+</main>
+<%- include('../partials/footer') %>

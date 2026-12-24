@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<main class="page-panel page-narrow">
+  <h1><%= title %></h1>
+  <% if (errors.length) { %><div class="alert alert-danger"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div><% } %>
+  <form method="post" action="<%= action %>" novalidate>
+    <% [['name','Name'],['price','Price'],['stock','Stock'],['image','Image path (e.g. /images/product1.webp)']].forEach(([f, label]) => { %>
+      <label class="form-label" for="<%= f %>"><%= label %></label>
+      <input class="form-control mb-3" id="<%= f %>" name="<%= f %>" value="<%= values[f] ?? '' %>">
+    <% }) %>
+    <label class="form-label" for="category">Category</label>
+    <select class="form-select mb-3" id="category" name="category"><option value="">Choose</option>
+      <% categories.forEach(c => { %><option <%= values.category === c ? 'selected' : '' %>><%= c %></option><% }) %></select>
+    <label class="form-label" for="description">Description</label>
+    <textarea class="form-control mb-3" id="description" name="description"><%= values.description || '' %></textarea>
+    <button class="btn btn-dark">Save</button> <a class="btn btn-link text-dark" href="/admin/products">Cancel</a>
+  </form>
+</main>
+<%- include('../partials/footer') %>
