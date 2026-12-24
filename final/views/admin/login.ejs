@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<main class="page-panel page-narrow">
+  <h1>Admin login</h1>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <form method="post" action="/admin/login">
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control mb-3" type="password" id="password" name="password" required>
+    <button class="btn btn-dark">Log in</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>
